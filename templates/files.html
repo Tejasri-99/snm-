@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% extends 'dashboard.html' %}
+    {% block addcss %}
+    <title>View  All Files</title>
+    <link rel="stylesheet" href="/static/viewall.css">
+    {% endblock %}
+    {%block content%}
+</head>
+<body>
+    <!--<nav class="navbar">
+        <div class="logo">Dashboard</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+            <li><a href="{{ url_for('addnotes') }}">Add Notes</a></li>
+            <li><a href="{{ url_for('logout') }}" class="logout-btn">Logout</a></li>
+        </ul>
+    </nav>-->
+
+    <div class="container">
+        <h2>View  all Files</h2>
+        <table border="1px" cellspacing="0px">
+            <thead>
+                <tr>
+                    <th>Note ID</th>
+                    <th>Title</th>
+                    <th>Created At</th>
+                    <th>View</th>
+                    <th>Update</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{i[0]}}</td>
+                    <td>{{i[1]}}</td>
+                    <td>{{i[2]}}</td>
+                    <td><a href="{{url_for('fileview',fid=i[0])}}">View</a></td></br>
+                    <td><a href="{{url_for('filedownload',fid=i[0])}}">Download</a></td>
+                    <td><a href="{{url_for ('filedelete',fid=i[0])}}">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+{% endblock %}
+</html>
+
+

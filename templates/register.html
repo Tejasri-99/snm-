@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Registration</title>
+    <link rel="stylesheet" href="/static/reg.css">
+    <!-- <style>
+        /* General Page Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Full-page background */
+        body {
+            background-image: url('https://img.freepik.com/free-photo/detailed-structure-marble-natural-pattern-background-design_1258-79092.jpg?t=st=1738149656~exp=1738153256~hmac=db8f669c99178509733a2a58ad3dcd97489c630bb6149fb84efe412ba8246f43&w=740');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container Styling */
+        .container {
+            background: salmon;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+            color: white;
+            width: 350px;
+            text-align: center;
+        }
+
+        /* Heading */
+        .container h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 255, 0.7);
+        }
+
+        /* Label Styling */
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Input Field Styling */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Button Styling */
+        .btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #28a745;
+            /* Green */
+            color: white;
+            transition: 0.3s;
+        }
+
+        /* Hover Effect */
+        .btn:hover {
+            opacity: 0.8;
+        }
+    </style> -->
+</head>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+        <center>{{ message }}</center>
+    {% endfor %}
+  {% endif %}
+{% endwith %} 
+
+<body>
+
+    <div class="container">
+        <h1>Registration</h1>
+        <form id="registerForm" method="post">
+
+            <input type="text" id="username" placeholder=" username" name="uname" required>
+
+            <input type="email" id="email" placeholder=" email" name="email" required>
+
+            <input type="password" id="password" placeholder=" password" name="password" required><br/>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

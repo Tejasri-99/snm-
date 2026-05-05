@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% extends 'dashboard.html' %}
+    {% block addcss %}
+    <title>Add Notes</title>
+    <link rel="stylesheet" href="/static/uploadfiles.css">
+{% endblock %}
+{% block content %}
+</head>
+<body>
+    <div class="note-container">
+        <h1>Create a New Note</h1>
+        <center>
+        <form method="post">
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title"  value="{{stored_ndata[1]}}" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="4" required>{{stored_ndata[2]}}</textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn">Submit</button>
+            </div>
+        </form>
+    </center>
+
+    </div>
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=>, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/index.css">
+    <!-- <style>
+        .body{
+            margin-top: 50px;
+        }
+        .main{
+            background-image:url("https://img.freepik.com/free-photo/pink-office-supplies-colored-surface_23-2148194643.jpg");
+            width: 100vw;
+            height: 100vh;
+            background-position: center;
+            background-size: cover;
+           
+        }
+     .btn{
+            
+           background-color:skyblue;
+           color: aliceblue;
+           padding: 0.8%;
+           padding-left: 2%;
+           padding-right: 2%;
+          border-radius: 10px;
+          border: blueviolet;
+        }
+        .btn:hover{
+            box-shadow: 1px 2px 2px slategrey;
+
+        }
+    </style> -->
+</head>
+<body>
+    <div class="main">
+        <div class="container" >
+            <center>
+    <center><h1>Welcome To Simple Notes App</h1></center><br>
+    <center><a href="{{url_for('register')}}"><button class="btn">Register</button></a>
+    <a href="{{url_for('login')}}"> <button class="btn">Login</button></a><br></center>
+</center>
+        </div>
+    </div>
+</body>
+</html>

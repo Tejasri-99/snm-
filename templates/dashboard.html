@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block addcss %}<title>Dashboard</title>{% endblock %}
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <center>{{ message }}</center>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Dashboard</div>
+        {{session.get('useremail')}}
+        <ul class="nav-links">
+            <li><a href="{{url_for('index')}}">Home</a></li>
+
+            <!-- Notes Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropbtn">Notes ▾</a>
+                <div class="dropdown-content">
+                    <a href="{{url_for('addnotes')}}">Add Notes</a>
+                    <a href="{{url_for('viewall')}}">View All Notes</a>
+                    <a href="{{url_for('getexceldata')}}">Get Excel Data</a>
+                </div>
+            </li>
+
+            <!-- Files Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropbtn">Files ▾</a>
+                <div class="dropdown-content">
+                    <a href="{{url_for('fileupload')}}">Upload Files</a>
+                    <a href="{{url_for('viewfiles')}}">View All Files</a>
+                </div>
+            </li>
+            
+            <!-- Search Bar -->
+             <form method="post" action="{{url_for ('search')}}">
+            <li class="search-box">
+                <input type="text" name="sdata" placeholder="Search...">
+                <button>submit</button>
+           
+            </li> </form>
+
+            <!-- Logout Button -->
+            <a href="#"><li><a href="{{url_for('logout')}}" class="logout-btn">Logout</a></li></a>
+        </ul>
+    </nav>
+ {% block content %}{% endblock %}
+ {% if matched_data %}
+ <table border="1px" cellspacing="0px">
+    <thead>
+        <tr>
+            <th>Note ID</th>
+            <th>Title</th>
+            <th>Created At</th>
+            <th>View</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in matched_data %}
+        <tr>
+            <td>{{i[0]}}</td>
+            <td>{{i[1]}}</td>
+            <td>{{i[2]}}</td>
+            <td><a href="{{url_for('viewnotes',nid=i[0])}}">View</a></td></br>
+            <td><a href="{{url_for('updatenotes',nid=i[0])}}">Update</a></td>
+            <td><a href="{{url_for('deletenotes',nid=i[0])}}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+
+
+<script>
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function(event) {
+            const dropdowns = document.querySelectorAll(".dropdown-content");
+            dropdowns.forEach(dropdown => {
+                if (!dropdown.parentElement.contains(event.target)) {
+                    dropdown.style.display = "none";
+                }
+            });
+        });
+
+        // Toggle dropdown on click
+        document.querySelectorAll(".dropbtn").forEach(button => {
+            button.addEventListener("click", function(event) {
+                event.preventDefault();
+                const dropdown = this.nextElementSibling;
+                dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+            });  
+        });
+    </script>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
